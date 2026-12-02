@@ -43,6 +43,30 @@ Only admins can push to `master`. Everyone else, people and agents, changes `mas
 
 Agents: rules 1 and 2 still apply. Make the branch, but commit and push only when the maintainer asks.
 
+## Issues
+Write every issue the same way, also when an agent writes it. Agents: rule 5 still applies. Open or edit an issue only when the maintainer asks.
+
+1. **Search first.** Do not open a duplicate: `gh issue list --state all --search "<words>"`.
+2. **Title:** short and plain. It names the problem or the goal.
+3. **Body:** use these sections, in this order:
+   - `## Why`: the problem, and who feels it. For a bug, use `## What happens` and `## Where` (with `file:line` links) instead.
+   - `## Proposal` (or `## Fix` for a bug): what to do.
+   - `## Depends on`: the issues that must be closed first, as `#N`. Leave this section out when nothing blocks the issue.
+   - `## Done when`: checkboxes that a reviewer can test.
+4. **Type and area labels:** one type label (`bug`, `enhancement`, `docs`, `question`). Add area labels that fit (`ux`, `engineering`, `repo`, `legal`). Add `good first issue` for small, clear work.
+5. **Order label** (`1`, `2`, `3`, ...): it shows what to do first.
+   - `1`: nothing blocks the issue, or all its blockers are closed.
+   - Else: the highest order label of its open blockers, plus 1.
+6. **Blocked by:** for each issue in `## Depends on`, add a GitHub "Blocked by" link. Then GitHub shows "Blocked" until the blocker is closed:
+   ```sh
+   gh api -X POST repos/Team-Kepler/looney-tooney/issues/<N>/dependencies/blocked_by \
+     -F issue_id="$(gh api repos/Team-Kepler/looney-tooney/issues/<blocker> --jq .id)"
+   ```
+7. **No write rights?** You cannot set labels or links. Write the `## Depends on` section. A maintainer adds the labels and the links.
+8. **Plan:** if the issue is a new plan item, add it to `docs/ux-plan.md`.
+
+To pick the next issue: take one with label `1`. If none is left, take a `2` that GitHub does not show as "Blocked".
+
 ## Commit messages
 Use [Conventional Commits](https://www.conventionalcommits.org/): `type: short summary in imperative mood`.
 Types: `feat`, `fix`, `docs`, `refactor`, `perf`, `test`, `chore`, `ci`.
