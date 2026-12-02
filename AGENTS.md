@@ -4,7 +4,7 @@ Rules and context for AI coding agents (Claude Code, Codex, Copilot, Cursor, ...
 Read this file first. Then read the docs it links to.
 
 ## Project in one paragraph
-Looney Tooney is a small 2D browser game. It uses plain ES5 JavaScript and an HTML5 `<canvas>` (1100 × 600). It has **no build step, no dependencies and no tests**. GitHub Pages serves the repo root from `master`: https://team-kepler.github.io/looney-tooney/. A push to `master` goes live at once.
+Looney Tooney is a small 2D browser game. It uses plain ES5 JavaScript and an HTML5 `<canvas>` (1100 × 600). It has **no build step, no dependencies and no tests**. GitHub Pages serves the repo root from `master`: https://team-kepler.github.io/looney-tooney/. A merge to `master` goes live at once.
 
 ## Read before you change code
 | File | Why |
@@ -20,9 +20,24 @@ Looney Tooney is a small 2D browser game. It uses plain ES5 JavaScript and an HT
 3. **After every file change, report:**
    - the list of changed files, and
    - a ready commit message (see [Commit messages](#commit-messages)).
-4. **Branch:** for now, work directly on `master`. Do not make branches unless the maintainer asks.
+4. **Branch:** work on one branch per issue. Never commit to `master`. See [Branches and pull requests](#branches-and-pull-requests).
 5. **Outward actions** (create or edit issues, comments, PRs, labels, releases) need an explicit request from the maintainer.
 6. **Never rewrite git history** (`rebase` of pushed commits, `push --force`, `filter-repo`). The repo size cleanup in #13 needs a team decision first.
+
+## Branches and pull requests
+Only admins can push to `master`. Everyone else, people and agents, changes `master` through a pull request (PR).
+
+1. **One issue, one branch, one PR.** Start the branch from an up-to-date `master`.
+2. **Branch name:** `<type>/<issue number>-<short-name>`, in lowercase with `-` between words. Example: `fix/6-small-logic-bugs`.
+   - Use a type from [Commit messages](#commit-messages). Use `fix` for a bug.
+   - A small change with no issue (for example a typo): `<type>/<short-name>`, for example `docs/fix-typo-readme`.
+3. **No fork rights?** Fork the repo. Use the same branch names in your fork.
+4. **PR title:** the same form as a commit message (`fix: ...`).
+5. **PR text:** write `Fixes #N`. Copy the checks from [Run and check](#run-and-check). Mark what you checked.
+6. **Review:** a maintainer reviews and merges the PR. Do not merge your own PR.
+7. **After the merge:** the change goes live at once. Delete the branch.
+
+Agents: rules 1 and 2 still apply. Make the branch, but commit and push only when the maintainer asks.
 
 ## Commit messages
 Use [Conventional Commits](https://www.conventionalcommits.org/): `type: short summary in imperative mood`.
