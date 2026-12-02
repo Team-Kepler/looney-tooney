@@ -68,6 +68,29 @@ jobs:
           echo "Types:    ${types//|/, }"
           exit 1
 
+      - name: Check that the PR text links the issue
+        env:
+          BRANCH: ${{ github.head_ref }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: |
+          number_rule='^[a-z]+/([0-9]+)-'
+          if [[ ! "$BRANCH" =~ $number_rule ]]; then
+            echo "The branch name has no issue number. Nothing to check."
+            exit 0
+          fi
+          issue="${BASH_REMATCH[1]}"
+          shopt -s nocasematch
+          link_rule="(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)[[:space:]]+#${issue}([^0-9]|$)"
+          if [[ "$BODY" =~ $link_rule ]]; then
+            echo "The PR text links issue #${issue}."
+            exit 0
+          fi
+          echo "::error::The PR text does not link issue #${issue} (AGENTS.md, Branches and pull requests)."
+          echo "Add one of these lines to the PR text:"
+          echo "  Fixes #${issue}   (the merge closes the issue)"
+          echo "  Refs #${issue}    (the PR does only part of the issue)"
+          exit 1
+
   eslint:
     name: ESLint
     runs-on: ubuntu-latest

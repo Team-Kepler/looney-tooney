@@ -27,13 +27,17 @@ Looney Tooney is a small 2D browser game. It uses plain ES5 JavaScript and an HT
 ## Branches and pull requests
 Only admins can push to `master`. Everyone else, people and agents, changes `master` through a pull request (PR).
 
-1. **One issue, one branch, one PR.** Start the branch from an up-to-date `master`.
+1. **One issue, one branch, one PR.** Create the branch from the issue, so GitHub links them:
+   ```sh
+   gh issue develop <N> --name <type>/<N>-<short-name> --checkout
+   ```
+   Always give `--name`. Without it, GitHub picks a name like `23-ci-lint-html-check` that fails the branch check. On the website, use **Create a branch** on the issue page, and type the same name.
 2. **Branch name:** `<type>/<issue number>-<short-name>`, in lowercase with `-` between words. Example: `fix/6-small-logic-bugs`.
    - Use a type from [Commit messages](#commit-messages). Use `fix` for a bug.
    - A small change with no issue (for example a typo): `<type>/<short-name>`, for example `docs/fix-typo-readme`.
-3. **No fork rights?** Fork the repo. Use the same branch names in your fork.
+3. **No write rights?** Fork the repo. Use the same branch names in your fork. `gh issue develop` does not work for you, so the PR text (item 5) links the issue.
 4. **PR title:** the same form as a commit message (`fix: ...`).
-5. **PR text:** write `Fixes #N`. Copy the checks from [Run and check](#run-and-check). Mark what you checked. The PR checks must be green.
+5. **PR text:** write `Fixes #N` (the merge closes the issue) or `Refs #N` (the PR does only part of it). The PR check fails without it when the branch name has an issue number. Copy the checks from [Run and check](#run-and-check). Mark what you checked. The PR checks must be green.
 6. **Review:** an admin reviews and merges the PR. Do not merge your own PR. Only admins may merge their own PR with no other review.
 7. **After the merge:** the change goes live at once. Delete the branch.
 
