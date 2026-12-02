@@ -11,3 +11,4 @@ An ADR is a short note. It records one important decision and the reason for it.
 | 0005 | [Host on GitHub Pages as a static site](0005-static-hosting-github-pages.md) | Accepted |
 | 0006 | [Keep binary assets in git](0006-binary-assets-in-git.md) | Accepted |
 | 0007 | [Keep third-party characters for now](0007-keep-third-party-characters-for-now.md) | Accepted |
+| 0008 | [Check each pull request in CI](0008-ci-checks-on-pull-requests.md) | Accepted |

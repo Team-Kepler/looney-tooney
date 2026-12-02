@@ -33,7 +33,7 @@ Only admins can push to `master`. Everyone else, people and agents, changes `mas
    - A small change with no issue (for example a typo): `<type>/<short-name>`, for example `docs/fix-typo-readme`.
 3. **No fork rights?** Fork the repo. Use the same branch names in your fork.
 4. **PR title:** the same form as a commit message (`fix: ...`).
-5. **PR text:** write `Fixes #N`. Copy the checks from [Run and check](#run-and-check). Mark what you checked.
+5. **PR text:** write `Fixes #N`. Copy the checks from [Run and check](#run-and-check). Mark what you checked. The PR checks must be green.
 6. **Review:** an admin reviews and merges the PR. Do not merge your own PR. Only admins may merge their own PR with no other review.
 7. **After the merge:** the change goes live at once. Delete the branch.
 
@@ -63,7 +63,17 @@ python3 -m http.server 8000
 # intro:  http://localhost:8000/
 # game:   http://localhost:8000/CanvasGame.html
 ```
-There are no automated tests yet (#24). There is no CI yet (#23). Before you report a change as done, do these checks by hand:
+There are no automated tests yet (#24).
+
+CI runs 4 checks on each PR ([ADR-0008](docs/adr/0008-ci-checks-on-pull-requests.md)): **Branch and title**, **ESLint**, **HTML** and **Paths**. HTML checks only the HTML files that the PR changes (old problems: #30). ESLint and Paths check all files. Run the same checks locally before you open a PR (Node.js 20.19 or newer):
+```sh
+npx --yes eslint@10.16.0 .
+npx --yes html-validate@11.24.0 index.html CanvasGame.html
+node .github/scripts/check-paths.mjs
+```
+When you change a tool version, change it in `.github/workflows/pr-checks.yml` and here.
+
+Before you report a change as done, also do these checks by hand:
 - [ ] The browser console shows no errors on both pages.
 - [ ] You can play: move, SPACE for each hero (O / I / P), catch a bonus, get hit, and reach Game Over.
 - [ ] If you changed a rule, `docs/game-rules.md` matches the new behavior.
@@ -72,7 +82,7 @@ There are no automated tests yet (#24). There is no CI yet (#23). Before you rep
 Say what you checked and what you could not check (for example: "I did not test on a 120 Hz screen").
 
 ## Code rules
-- **No build, no npm packages, no frameworks** ([ADR-0002](docs/adr/0002-plain-javascript-no-build.md)). Changing this needs a new ADR (see #24 for ES modules).
+- **No build, no npm packages, no frameworks** ([ADR-0002](docs/adr/0002-plain-javascript-no-build.md)). Changing this needs a new ADR (see #24 for ES modules). CI tools run with `npx` only. Do not add a `package.json` ([ADR-0008](docs/adr/0008-ci-checks-on-pull-requests.md)).
 - **Match the current style:** ES5, `var`, one global constructor per file in the IIFE pattern (`var Thing = (function () { ... return Thing; }());`), 4-space indent, single quotes.
 - **Script order matters.** A new script goes in `CanvasGame.html` before the first script that uses it. Update the load order in `docs/architecture.md`.
 - **Do not add new globals** when you can avoid it. Do not add to `Array.prototype` or other built-ins.
