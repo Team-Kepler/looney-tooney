@@ -29,6 +29,9 @@ flowchart LR
 ```
 
 ### Phase 0: Fix the base (quick wins, small PRs)
+Do #23 first. Then its checks run on every later PR.
+- [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** A GitHub Action with ESLint, an HTML check, a link check, and checks for the branch name and the PR title. It needs no build step.
+
 Bugs that hurt every player today. Each one is about 1 hour or less.
 - [#4](https://github.com/Team-Kepler/looney-tooney/issues/4) Fonts blocked on HTTPS
 - [#2](https://github.com/Team-Kepler/looney-tooney/issues/2) Volume buttons throw an error
@@ -63,7 +66,7 @@ Bugs that hurt every player today. Each one is about 1 hour or less.
 - [#22](https://github.com/Team-Kepler/looney-tooney/issues/22) **U6: Gamepad support** with the Gamepad API, mapped to the same input flags.
 
 ## Other ways to help the project (engineering)
-- [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** A GitHub Action with ESLint, an HTML check and a link check. It needs no build step.
+- [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** Moved to Phase 0.
 - [#24](https://github.com/Team-Kepler/looney-tooney/issues/24) **E4: Tests for pure logic** (`Rectangle`, `Vector2`, scoring and life rules) with `node --test`. This needs ES modules: ADR-0009 "ES modules with no build". The [ADR-0002](adr/0002-plain-javascript-no-build.md) "no build" rule stays.
 - [#25](https://github.com/Team-Kepler/looney-tooney/issues/25) **E5: PR preview deploys.** `master` deploys live at once ([ADR-0005](adr/0005-static-hosting-github-pages.md)). A preview makes review safe.
 - [#26](https://github.com/Team-Kepler/looney-tooney/issues/26) **E6: Debug overlay.** A key (e.g. F2) turns on hit boxes and an FPS counter. The code for hit boxes is already there (`drawBoundingBoxes()` in `scripts/main.js`).

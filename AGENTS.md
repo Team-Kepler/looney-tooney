@@ -34,7 +34,7 @@ Only admins can push to `master`. Everyone else, people and agents, changes `mas
 3. **No fork rights?** Fork the repo. Use the same branch names in your fork.
 4. **PR title:** the same form as a commit message (`fix: ...`).
 5. **PR text:** write `Fixes #N`. Copy the checks from [Run and check](#run-and-check). Mark what you checked.
-6. **Review:** a maintainer reviews and merges the PR. Do not merge your own PR.
+6. **Review:** an admin reviews and merges the PR. Do not merge your own PR. Only admins may merge their own PR with no other review.
 7. **After the merge:** the change goes live at once. Delete the branch.
 
 Agents: rules 1 and 2 still apply. Make the branch, but commit and push only when the maintainer asks.
