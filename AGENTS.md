@@ -65,9 +65,9 @@ python3 -m http.server 8000
 ```
 There are no automated tests yet (#24).
 
-CI runs 4 checks on each PR ([ADR-0008](docs/adr/0008-ci-checks-on-pull-requests.md)): **Branch and title**, **ESLint**, **HTML** and **Paths**. ESLint and HTML check only the files that the PR changes. Paths checks all files. Run the same checks locally before you open a PR (Node.js 20.19 or newer):
+CI runs 4 checks on each PR ([ADR-0008](docs/adr/0008-ci-checks-on-pull-requests.md)): **Branch and title**, **ESLint**, **HTML** and **Paths**. HTML checks only the HTML files that the PR changes (old problems: #30). ESLint and Paths check all files. Run the same checks locally before you open a PR (Node.js 20.19 or newer):
 ```sh
-npx --yes eslint@10.16.0 scripts
+npx --yes eslint@10.16.0 .
 npx --yes html-validate@11.24.0 index.html CanvasGame.html
 node .github/scripts/check-paths.mjs
 ```

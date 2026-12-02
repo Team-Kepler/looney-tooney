@@ -72,23 +72,16 @@ jobs:
     name: ESLint
     runs-on: ubuntu-latest
     steps:
-      # The checkout is the merge commit of the PR. Its first parent is the base.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
-      - name: Lint the JavaScript files that the PR changes
-        run: |
-          mapfile -t files < <(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- '*.js')
-          if [ "${#files[@]}" -eq 0 ]; then
-            echo "The PR changes no JavaScript files."
-            exit 0
-          fi
-          printf 'Checking: %s\n' "${files[@]}"
-          npx --yes "eslint@${ESLINT_VERSION}" -- "${files[@]}"
+      # All files, not only the changed ones: the scripts share globals,
+      # so a change in one file can break another file.
+      - name: Lint all JavaScript files
+        run: npx --yes "eslint@${ESLINT_VERSION}" .
 
   html:
     name: HTML

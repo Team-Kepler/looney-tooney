@@ -9,7 +9,7 @@ A merge to `master` goes live at once on GitHub Pages ([ADR-0005](0005-static-ho
 ## Decision
 We run GitHub Actions on each pull request ([#23](https://github.com/Team-Kepler/looney-tooney/issues/23)). The workflow `.github/workflows/pr-checks.yml` has 4 jobs:
 - **Branch and title:** a shell regex checks the branch name and the PR title against `AGENTS.md`. `revert-*` branches and `Revert "..."` titles also pass.
-- **ESLint:** checks the JavaScript files that the PR changes. It accepts the latest syntax. The style rules for modern code come with [#29](https://github.com/Team-Kepler/looney-tooney/issues/29).
+- **ESLint:** checks all JavaScript files. The scripts share globals, so a change in one file can break another. It accepts the latest syntax. The style rules for modern code come with [#29](https://github.com/Team-Kepler/looney-tooney/issues/29).
 - **HTML:** `html-validate` (preset `standard`) checks the HTML files that the PR changes.
 - **Paths:** a small Node script checks local links and asset paths in all files.
 
@@ -24,7 +24,7 @@ Rules for the tools:
 ## Consequences
 - 🟢 Each PR shows a green or red check before review. The branch and title rules are enforced.
 - 🟢 A PR that moves or deletes an asset fails when another file still points to it.
-- 🔴 Old code is only checked when a PR changes it. Old failures stay until then (they are in issues).
+- 🔴 The HTML check sees old HTML only when a PR changes it. Old failures stay until then. They are in issues ([#30](https://github.com/Team-Kepler/looney-tooney/issues/30)).
 - 🔴 The config files `eslint.config.mjs` and `.htmlvalidate.json` sit in the repo root, so GitHub Pages also serves them. They hold no secrets.
 - 🔴 To change a tool version, edit the workflow and `AGENTS.md` together.
 - This ADR adds tools next to [ADR-0002](0002-plain-javascript-no-build.md). It does not change the "no build step" decision.
