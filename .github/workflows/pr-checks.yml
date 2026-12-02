@@ -1,0 +1,127 @@
+# Checks for each pull request (#23, ADR-0008).
+#
+# Security: this workflow runs code from the pull request, also from forks.
+# - Keep the trigger `pull_request`. Never use `pull_request_target`.
+# - Keep the token read-only (`permissions: contents: read`).
+# - Pass PR text (title, branch name) to the shell only through `env:`.
+#   Never write ${{ github.event.pull_request.title }} inside `run:`.
+# - Pin each action to a commit SHA, and each tool to an exact version.
+
+name: PR checks
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  ESLINT_VERSION: 10.16.0
+  HTML_VALIDATE_VERSION: 11.24.0
+  NODE_VERSION: 24
+
+jobs:
+  names:
+    name: Branch and title
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the branch name
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          types='feat|fix|docs|refactor|perf|test|chore|ci'
+          rule="^(${types})/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$"
+          revert='^revert-[0-9]+-'
+          if [[ "$BRANCH" =~ $rule || "$BRANCH" =~ $revert ]]; then
+            echo "Branch name is OK: $BRANCH"
+            exit 0
+          fi
+          echo "::error::The branch name does not match the rule (AGENTS.md, Branches and pull requests)."
+          echo "Branch:   $BRANCH"
+          echo "Expected: <type>/<issue number>-<short-name>, for example fix/6-small-logic-bugs"
+          echo "Types:    ${types//|/, }"
+          exit 1
+
+      - name: Check the PR title
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+        run: |
+          types='feat|fix|docs|refactor|perf|test|chore|ci'
+          rule="^(${types})(\([a-z0-9-]+\))?!?: [^ ]"
+          revert='^Revert ".+"$'
+          if [[ "$TITLE" =~ $revert ]]; then
+            echo "Revert title is OK: $TITLE"
+            exit 0
+          fi
+          if [[ "$TITLE" =~ $rule && ${#TITLE} -le 72 ]]; then
+            echo "PR title is OK: $TITLE"
+            exit 0
+          fi
+          echo "::error::The PR title does not match the rule (AGENTS.md, Commit messages)."
+          echo "Title:    $TITLE (${#TITLE} characters)"
+          echo "Expected: <type>: <short summary>, 72 characters or fewer, for example fix: clamp audio volume to 0..1"
+          echo "Types:    ${types//|/, }"
+          exit 1
+
+  eslint:
+    name: ESLint
+    runs-on: ubuntu-latest
+    steps:
+      # The checkout is the merge commit of the PR. Its first parent is the base.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Lint the JavaScript files that the PR changes
+        run: |
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- '*.js')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "The PR changes no JavaScript files."
+            exit 0
+          fi
+          printf 'Checking: %s\n' "${files[@]}"
+          npx --yes "eslint@${ESLINT_VERSION}" -- "${files[@]}"
+
+  html:
+    name: HTML
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Check the HTML files that the PR changes
+        run: |
+          mapfile -t files < <(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- '*.html')
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "The PR changes no HTML files."
+            exit 0
+          fi
+          printf 'Checking: %s\n' "${files[@]}"
+          npx --yes "html-validate@${HTML_VALIDATE_VERSION}" -- "${files[@]}"
+
+  paths:
+    name: Paths
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      # All files, not only the changed ones: a PR that moves an image
+      # breaks the files that point to it.
+      - name: Check local links and asset paths
+        run: node .github/scripts/check-paths.mjs

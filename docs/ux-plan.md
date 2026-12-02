@@ -30,7 +30,7 @@ flowchart LR
 
 ### Phase 0: Fix the base (quick wins, small PRs)
 Do #23 first. Then its checks run on every later PR.
-- [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** A GitHub Action with ESLint, an HTML check, a link check, and checks for the branch name and the PR title. It needs no build step.
+- [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** A GitHub Action with ESLint, an HTML check, a path check, and checks for the branch name and the PR title. It needs no build step. Done ([ADR-0008](adr/0008-ci-checks-on-pull-requests.md)).
 
 Bugs that hurt every player today. Each one is about 1 hour or less.
 - [#4](https://github.com/Team-Kepler/looney-tooney/issues/4) Fonts blocked on HTTPS
@@ -40,7 +40,7 @@ Bugs that hurt every player today. Each one is about 1 hour or less.
 
 ### Phase 1: Game core (makes the later phases possible)
 - [#3](https://github.com/Team-Kepler/looney-tooney/issues/3) Delta time and one game clock. **This blocks pause, a fair timer and the difficulty work.**
-- [#15](https://github.com/Team-Kepler/looney-tooney/issues/15) **E1:** a `Game` object that owns all state and has `reset()`, `pause()` and `resume()`. It replaces the globals in `main.js`. This needs ADR-0008, which supersedes [ADR-0004](adr/0004-single-global-game-loop.md).
+- [#15](https://github.com/Team-Kepler/looney-tooney/issues/15) **E1:** a `Game` object that owns all state and has `reset()`, `pause()` and `resume()`. It replaces the globals in `main.js`. This needs a new ADR that supersedes [ADR-0004](adr/0004-single-global-game-loop.md).
 - [#16](https://github.com/Team-Kepler/looney-tooney/issues/16) **E2:** an asset loader. Wait for images, fonts and audio before the start screen. Show a loading bar.
 
 ### Phase 2: The first 30 seconds
@@ -67,11 +67,12 @@ Bugs that hurt every player today. Each one is about 1 hour or less.
 
 ## Other ways to help the project (engineering)
 - [#23](https://github.com/Team-Kepler/looney-tooney/issues/23) **E3: CI on each PR.** Moved to Phase 0.
-- [#24](https://github.com/Team-Kepler/looney-tooney/issues/24) **E4: Tests for pure logic** (`Rectangle`, `Vector2`, scoring and life rules) with `node --test`. This needs ES modules: ADR-0009 "ES modules with no build". The [ADR-0002](adr/0002-plain-javascript-no-build.md) "no build" rule stays.
+- [#24](https://github.com/Team-Kepler/looney-tooney/issues/24) **E4: Tests for pure logic** (`Rectangle`, `Vector2`, scoring and life rules) with `node --test`. This needs ES modules and a new ADR "ES modules with no build". The [ADR-0002](adr/0002-plain-javascript-no-build.md) "no build" rule stays.
 - [#25](https://github.com/Team-Kepler/looney-tooney/issues/25) **E5: PR preview deploys.** `master` deploys live at once ([ADR-0005](adr/0005-static-hosting-github-pages.md)). A preview makes review safe.
 - [#26](https://github.com/Team-Kepler/looney-tooney/issues/26) **E6: Debug overlay.** A key (e.g. F2) turns on hit boxes and an FPS counter. The code for hit boxes is already there (`drawBoundingBoxes()` in `scripts/main.js`).
 - [#27](https://github.com/Team-Kepler/looney-tooney/issues/27) **E7:** `CONTRIBUTING.md`, plus issue and PR templates.
 - **E8:** [`AGENTS.md`](../AGENTS.md), with the rules for AI agents. Done.
+- [#29](https://github.com/Team-Kepler/looney-tooney/issues/29) **E9: Modern JavaScript.** Refactor the scripts from ES5 to modern JavaScript, with a new ADR. Then turn on the modern ESLint rules. Plan it with #24.
 
 ## Rules for all UX work
 - Keep game logic separate from character art (look up sprites by a hero id). Then a later art swap is cheap ([ADR-0007](adr/0007-keep-third-party-characters-for-now.md)).

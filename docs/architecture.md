@@ -96,7 +96,7 @@ sequenceDiagram
 | Characteristic | Now | Notes |
 |---|---|---|
 | Simplicity / ease of start | 🟢 Good | No tooling. Open the file and play. |
-| Deployability | 🟢 Good | Push to `master` → GitHub Pages. |
+| Deployability | 🟢 Good | PR with checks ([ADR-0008](adr/0008-ci-checks-on-pull-requests.md)) → merge to `master` → GitHub Pages. |
 | Playability (60 fps) | 🟡 OK | Smooth on 60 Hz. Wrong speed on 120 Hz+ ([#3](https://github.com/Team-Kepler/looney-tooney/issues/3)). |
 | Load performance | 🔴 Poor | First visit is about 40 MB ([#13](https://github.com/Team-Kepler/looney-tooney/issues/13)). |
 | Maintainability / modifiability | 🔴 Poor | Globals, many fixed numbers, rules spread over `main.js` and entities. |
