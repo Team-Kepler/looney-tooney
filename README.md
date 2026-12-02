@@ -38,6 +38,7 @@ docs/               architecture, game rules, ADRs
 ```
 
 ## Docs
+- [Agent and contributor rules](AGENTS.md)
 - [Architecture](docs/architecture.md)
 - [Game rules](docs/game-rules.md)
 - [UX and contribution plan](docs/ux-plan.md)

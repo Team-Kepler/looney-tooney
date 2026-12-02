@@ -68,7 +68,7 @@ Bugs that hurt every player today. Each one is about 1 hour or less.
 - [#25](https://github.com/Team-Kepler/looney-tooney/issues/25) **E5: PR preview deploys.** `master` deploys live at once ([ADR-0005](adr/0005-static-hosting-github-pages.md)). A preview makes review safe.
 - [#26](https://github.com/Team-Kepler/looney-tooney/issues/26) **E6: Debug overlay.** A key (e.g. F2) turns on hit boxes and an FPS counter. The code for hit boxes is already there (`drawBoundingBoxes()` in `scripts/main.js`).
 - [#27](https://github.com/Team-Kepler/looney-tooney/issues/27) **E7:** `CONTRIBUTING.md`, plus issue and PR templates.
-- **E8:** `AGENTS.md`, with the rules for AI agents. This is the next step.
+- **E8:** [`AGENTS.md`](../AGENTS.md), with the rules for AI agents. Done.
 
 ## Rules for all UX work
 - Keep game logic separate from character art (look up sprites by a hero id). Then a later art swap is cheap ([ADR-0007](adr/0007-keep-third-party-characters-for-now.md)).
