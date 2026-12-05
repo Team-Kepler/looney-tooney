@@ -1,6 +1,6 @@
 # 0001. Record architecture decisions
 
-- Status: Accepted
+- Status: Superseded by [0009](0009-maintainers-update-docs-after-merge.md)
 - Date: 2026-12-02
 
 ## Context
