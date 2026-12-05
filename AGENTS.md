@@ -104,7 +104,7 @@ When you change a tool version, change it in `.github/workflows/pr-checks.yml` a
 Before you report a change as done, also do these checks by hand:
 - [ ] The browser console shows no errors on both pages.
 - [ ] You can play: move, SPACE for each hero (O / I / P), catch a bonus, get hit, and reach Game Over.
-- [ ] If you changed a rule, `docs/game-rules.md` matches the new behavior.
+- [ ] If you changed a game rule, the PR text says which rule. A maintainer updates `docs/game-rules.md` after the merge.
 - To see hit boxes: uncomment `drawBoundingBoxes()` in `render()` in `scripts/main.js`. Do not commit it uncommented (#26 will add a key for this).
 
 Say what you checked and what you could not check (for example: "I did not test on a 120 Hz screen").
@@ -124,9 +124,12 @@ Say what you checked and what you could not check (for example: "I did not test 
 - Do not add new copyrighted characters, music or logos.
 
 ## Docs rules
-- A change to game behavior → update `docs/game-rules.md` in the same change.
-- A change to structure, tools, hosting or a dependency → add an ADR in `docs/adr/` (copy `template.md`, use the next number, update `docs/adr/README.md`). Do not edit an accepted ADR. Supersede it with a new one.
-- Only maintainers edit `docs/ux-plan.md`. They add new plan items, and mark an item done after its PR is merged. Contributors do not change the plan in their PR.
+- Only maintainers edit `docs/game-rules.md`, `docs/ux-plan.md` and `docs/adr/` ([ADR-0009](docs/adr/0009-maintainers-update-docs-after-merge.md)). They do it after the PR is merged. Contributors do not change these docs in their PR.
+- Contributors: say in the PR text which game rule, plan item or design decision the PR changes.
+- Maintainers:
+  - A change to game behavior → update `docs/game-rules.md`.
+  - A change to structure, tools, hosting or a dependency → add an ADR in `docs/adr/` (copy `template.md`, use the next number, update `docs/adr/README.md`). Do not edit an accepted ADR. Supersede it with a new one.
+  - A finished or new plan item → update `docs/ux-plan.md`.
 - Write docs in short, plain sentences.
 
 ## Never

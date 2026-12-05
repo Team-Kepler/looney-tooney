@@ -1,7 +1,7 @@
 # Game rules (spec)
 
 This file describes the game **as the code works now** (commit `1095c5f`).
-If you change a rule, change this file in the same commit.
+Maintainers update this file after a PR that changes a rule is merged ([ADR-0009](adr/0009-maintainers-update-docs-after-merge.md)).
 "Frame" means one `requestAnimationFrame` call. On a 60 Hz screen that is 1/60 s ([#3](https://github.com/Team-Kepler/looney-tooney/issues/3)).
 
 ## Screen

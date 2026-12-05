@@ -76,5 +76,4 @@ Bugs that hurt every player today. Each one is about 1 hour or less.
 
 ## Rules for all UX work
 - Keep game logic separate from character art (look up sprites by a hero id). Then a later art swap is cheap ([ADR-0007](adr/0007-keep-third-party-characters-for-now.md)).
-- When you change a rule, update [game-rules.md](game-rules.md) in the same PR.
-- When you change the structure, add an ADR.
+- When you change a rule or the structure, say so in the PR text. A maintainer updates [game-rules.md](game-rules.md) or adds an ADR after the merge ([ADR-0009](adr/0009-maintainers-update-docs-after-merge.md)).
