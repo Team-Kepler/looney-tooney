@@ -37,8 +37,17 @@ images/ sounds/ fonts/ video/   assets
 docs/               architecture, game rules, ADRs
 ```
 
+## Contribute
+We welcome help. Read [CONTRIBUTING.md](CONTRIBUTING.md) before your first pull request. It explains, with examples:
+- how to pick or report an issue,
+- how to name branches (`fix/6-small-logic-bugs`),
+- how to write commit messages and PR titles (`fix: ...`),
+- what the PR text must say (`Fixes #6`),
+- which checks must pass, and how to fix them.
+
 ## Docs
-- [Agent and contributor rules](AGENTS.md)
+- [Contributing](CONTRIBUTING.md)
+- [Rules for AI agents and maintainers](AGENTS.md)
 - [Architecture](docs/architecture.md)
 - [Game rules](docs/game-rules.md)
 - [UX and contribution plan](docs/ux-plan.md)

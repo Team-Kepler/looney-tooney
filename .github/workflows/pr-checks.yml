@@ -41,7 +41,7 @@ jobs:
             echo "Branch name is OK: $BRANCH"
             exit 0
           fi
-          echo "::error::The branch name does not match the rule (AGENTS.md, Branches and pull requests)."
+          echo "::error::The branch name does not match the rule (CONTRIBUTING.md, 3. Branches)."
           echo "Branch:   $BRANCH"
           echo "Expected: <type>/<issue number>-<short-name>, for example fix/6-small-logic-bugs"
           echo "Types:    ${types//|/, }"
@@ -62,7 +62,7 @@ jobs:
             echo "PR title is OK: $TITLE"
             exit 0
           fi
-          echo "::error::The PR title does not match the rule (AGENTS.md, Commit messages)."
+          echo "::error::The PR title does not match the rule (CONTRIBUTING.md, 5. Pull requests, The title)."
           echo "Title:    $TITLE (${#TITLE} characters)"
           echo "Expected: <type>: <short summary>, 72 characters or fewer, for example fix: clamp audio volume to 0..1"
           echo "Types:    ${types//|/, }"
@@ -88,7 +88,7 @@ jobs:
               echo "The PR text links issue #${issue}."
               exit 0
             fi
-            echo "::error::The PR text does not link issue #${issue} (AGENTS.md, Branches and pull requests)."
+            echo "::error::The PR text does not link issue #${issue} (CONTRIBUTING.md, 5. Pull requests, The text)."
             echo "Add one of these lines to the PR text:"
             echo "  Fixes #${issue}   (the merge closes the issue)"
             echo "  Refs #${issue}    (the PR does only part of the issue)"
@@ -103,7 +103,7 @@ jobs:
             echo "The PR text says that no issue fits."
             exit 0
           fi
-          echo "::error::The PR text links no issue (AGENTS.md, Branches and pull requests)."
+          echo "::error::The PR text links no issue (CONTRIBUTING.md, 5. Pull requests, The text)."
           echo "Add one of these lines to the PR text:"
           echo "  Fixes #N              (the merge closes issue N)"
           echo "  Refs #N               (the PR does only part of issue N)"
