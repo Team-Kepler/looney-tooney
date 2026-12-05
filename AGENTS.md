@@ -112,7 +112,7 @@ Say what you checked and what you could not check (for example: "I did not test 
 ## Code rules
 - **No build, no npm packages, no frameworks** ([ADR-0002](docs/adr/0002-plain-javascript-no-build.md)). Changing this needs a new ADR (see #24 for ES modules). CI tools run with `npx` only. Do not add a `package.json` ([ADR-0008](docs/adr/0008-ci-checks-on-pull-requests.md)).
 - **Match the current style:** ES5, `var`, one global constructor per file in the IIFE pattern (`var Thing = (function () { ... return Thing; }());`), 4-space indent, single quotes.
-- **Script order matters.** A new script goes in `CanvasGame.html` before the first script that uses it. Update the load order in `docs/architecture.md`.
+- **Script order matters.** A new script goes in `CanvasGame.html` before the first script that uses it. Say so in the PR text. A maintainer updates the load order in `docs/architecture.md` after the merge.
 - **Do not add new globals** when you can avoid it. Do not add to `Array.prototype` or other built-ins.
 - **Speeds are pixels per frame** until #3 is done. Do not mix in time-based values before then.
 - **Keep character art separate from logic** ([ADR-0007](docs/adr/0007-keep-third-party-characters-for-now.md)). Look up sprites by a hero id. Do not spread sprite paths through the game logic.
@@ -124,12 +124,13 @@ Say what you checked and what you could not check (for example: "I did not test 
 - Do not add new copyrighted characters, music or logos.
 
 ## Docs rules
-- Only maintainers edit `docs/game-rules.md`, `docs/ux-plan.md` and `docs/adr/` ([ADR-0009](docs/adr/0009-maintainers-update-docs-after-merge.md)). They do it after the PR is merged. Contributors do not change these docs in their PR.
-- Contributors: say in the PR text which game rule, plan item or design decision the PR changes.
+- Only maintainers edit `docs/game-rules.md`, `docs/ux-plan.md`, `docs/architecture.md` and `docs/adr/` ([ADR-0009](docs/adr/0009-maintainers-update-docs-after-merge.md)). They do it after the PR is merged. Contributors do not change these docs in their PR.
+- Contributors: say in the PR text which game rule, plan item, structure (for example the script load order) or design decision the PR changes.
 - Maintainers:
   - A change to game behavior → update `docs/game-rules.md`.
   - A change to structure, tools, hosting or a dependency → add an ADR in `docs/adr/` (copy `template.md`, use the next number, update `docs/adr/README.md`). Do not edit an accepted ADR. Supersede it with a new one.
   - A finished or new plan item → update `docs/ux-plan.md`.
+  - A change to the parts, the script load order or the frame flow → update `docs/architecture.md`.
 - Write docs in short, plain sentences.
 
 ## Never

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: describes the code at commit `1095c5f` (December 2026). Update this file when the structure changes.
+Status: describes the code at commit `1095c5f` (December 2026). Maintainers update this file after a PR that changes the structure is merged ([ADR-0009](adr/0009-maintainers-update-docs-after-merge.md)).
 
 ## 1. Context
 
