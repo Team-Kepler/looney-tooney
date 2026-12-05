@@ -63,7 +63,7 @@ Write every issue the same way, also when an agent writes it. Agents: rule 5 sti
      -F issue_id="$(gh api repos/Team-Kepler/looney-tooney/issues/<blocker> --jq .id)"
    ```
 7. **No write rights?** You cannot set labels or links. Write the `## Depends on` section. A maintainer adds the labels and the links.
-8. **Plan:** if the issue is a new plan item, add it to `docs/ux-plan.md`.
+8. **Plan:** if the issue is a new plan item, a maintainer adds it to `docs/ux-plan.md` (see [Docs rules](#docs-rules)).
 
 To pick the next issue: take one with label `1`. If none is left, take a `2` that GitHub does not show as "Blocked".
 
@@ -126,7 +126,7 @@ Say what you checked and what you could not check (for example: "I did not test 
 ## Docs rules
 - A change to game behavior → update `docs/game-rules.md` in the same change.
 - A change to structure, tools, hosting or a dependency → add an ADR in `docs/adr/` (copy `template.md`, use the next number, update `docs/adr/README.md`). Do not edit an accepted ADR. Supersede it with a new one.
-- Finishing or adding a plan item → update `docs/ux-plan.md`.
+- Only maintainers edit `docs/ux-plan.md`. They add new plan items, and mark an item done after its PR is merged. Contributors do not change the plan in their PR.
 - Write docs in short, plain sentences.
 
 ## Never
