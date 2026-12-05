@@ -73,22 +73,41 @@ jobs:
           BRANCH: ${{ github.head_ref }}
           BODY: ${{ github.event.pull_request.body }}
         run: |
-          number_rule='^[a-z]+/([0-9]+)-'
-          if [[ ! "$BRANCH" =~ $number_rule ]]; then
-            echo "The branch name has no issue number. Nothing to check."
+          revert='^revert-[0-9]+-'
+          if [[ "$BRANCH" =~ $revert ]]; then
+            echo "Revert branch. Nothing to check."
             exit 0
           fi
-          issue="${BASH_REMATCH[1]}"
           shopt -s nocasematch
-          link_rule="(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?)[[:space:]]+#${issue}([^0-9]|$)"
+          keyword='(^|[^[:alnum:]_])(close[sd]?|fix(e[sd])?|resolve[sd]?|refs?):?[[:space:]]+#'
+          number_rule='^[a-z]+/([0-9]+)-'
+          if [[ "$BRANCH" =~ $number_rule ]]; then
+            issue="${BASH_REMATCH[1]}"
+            link_rule="${keyword}${issue}([^0-9]|$)"
+            if [[ "$BODY" =~ $link_rule ]]; then
+              echo "The PR text links issue #${issue}."
+              exit 0
+            fi
+            echo "::error::The PR text does not link issue #${issue} (AGENTS.md, Branches and pull requests)."
+            echo "Add one of these lines to the PR text:"
+            echo "  Fixes #${issue}   (the merge closes the issue)"
+            echo "  Refs #${issue}    (the PR does only part of the issue)"
+            exit 1
+          fi
+          link_rule="${keyword}[0-9]+"
           if [[ "$BODY" =~ $link_rule ]]; then
-            echo "The PR text links issue #${issue}."
+            echo "The PR text links an issue."
             exit 0
           fi
-          echo "::error::The PR text does not link issue #${issue} (AGENTS.md, Branches and pull requests)."
+          if printf '%s\n' "$BODY" | grep -qiE '^[[:space:]]*no issue([^[:alnum:]]|$)'; then
+            echo "The PR text says that no issue fits."
+            exit 0
+          fi
+          echo "::error::The PR text links no issue (AGENTS.md, Branches and pull requests)."
           echo "Add one of these lines to the PR text:"
-          echo "  Fixes #${issue}   (the merge closes the issue)"
-          echo "  Refs #${issue}    (the PR does only part of the issue)"
+          echo "  Fixes #N              (the merge closes issue N)"
+          echo "  Refs #N               (the PR does only part of issue N)"
+          echo "  No issue: <reason>    (a small change, for example a typo)"
           exit 1
 
   eslint:

@@ -34,11 +34,11 @@ Only admins can push to `master`. Everyone else, people and agents, changes `mas
    Always give `--name`. Without it, GitHub picks a name like `23-ci-lint-html-check` that fails the branch check. On the website, use **Create a branch** on the issue page, and type the same name.
 2. **Branch name:** `<type>/<issue number>-<short-name>`, in lowercase with `-` between words. Example: `fix/6-small-logic-bugs`.
    - Use a type from [Commit messages](#commit-messages). Use `fix` for a bug.
-   - A small change with no issue (for example a typo): `<type>/<short-name>`, for example `docs/fix-typo-readme`.
+   - A small change with no issue (for example a typo): `<type>/<short-name>`, for example `docs/fix-typo-readme`. The PR text then says `No issue: <reason>`.
 3. **No write rights?** Fork the repo. Use the same branch names in your fork. `gh issue develop` does not work for you, so the PR text (item 5) links the issue.
 4. **PR title:** the same form as a commit message (`fix: ...`).
-5. **PR text:** write `Fixes #N` (the merge closes the issue) or `Refs #N` (the PR does only part of it). The PR check fails without it when the branch name has an issue number. Copy the checks from [Run and check](#run-and-check). Mark what you checked. The PR checks must be green.
-6. **Review:** an admin reviews and merges the PR. Do not merge your own PR. Only admins may merge their own PR with no other review.
+5. **PR text:** write `Fixes #N` (the merge closes the issue) or `Refs #N` (the PR does only part of it). With no issue, write `No issue: <reason>`. The PR check fails without one of these lines. When the branch name has an issue number, the line must name that issue. Copy the checks from [Run and check](#run-and-check). Mark what you checked. The PR checks must be green.
+6. **Review:** an admin reviews and merges the PR. GitHub does not run the checks on the first PR of a new contributor. An admin must click **Approve and run workflows** on the PR page first. Do not merge your own PR. Only admins may merge their own PR with no other review.
 7. **After the merge:** the change goes live at once. Delete the branch.
 
 Agents: rules 1 and 2 still apply. Make the branch, but commit and push only when the maintainer asks.
