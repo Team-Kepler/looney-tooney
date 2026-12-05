@@ -39,7 +39,7 @@ var FallingBonus = (function() {
             this.animation.setLimit(1);
             this.animation.setRow(0);
         }
-        if(player.character==='daffy'){
+        else if(player.character==='daffy'){
             this.animation.setLimit(1);
             this.animation.setRow(0);
             this.animation.setColumn(1);
