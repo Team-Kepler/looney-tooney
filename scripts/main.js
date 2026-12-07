@@ -56,7 +56,7 @@ var fallingBonus = new FallingBonus(getRandomInt(20, 950), 50),
 
 
 function getRandomInt(min, max) {
-    return Math.floor(Math.random() * (max - min + 2)) + min;
+    return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
 function update() {

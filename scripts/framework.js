@@ -105,16 +105,8 @@ Array.prototype.occurs = function(arg){
 
 var Vector2 = (function() {
     function Vector2(x, y) {
-        if(x) {
-            this.x = x;
-        } else {
-            this.x = 0;
-        }
-        if(y) {
-            this.y = y;
-        } else {
-            this.y = 0;
-        }
+        this.x = typeof x === 'number' ? x : 0;
+        this.y = typeof y === 'number' ? y : 0;
         this.previousX = 0;
         this.previousY = 0;
     }
@@ -124,21 +116,18 @@ var Vector2 = (function() {
      * @param y
      */
     Vector2.prototype.set = function(x, y) {
-        if(!x && !y) {
+        var hasX = typeof x === 'number';
+        var hasY = typeof y === 'number';
+        if(!hasX && !hasY) {
             console.log("No x or y has been passed to Vector2's set function");
         } else {
             this.previousX = this.x;
             this.previousY = this.y;
-            if (x && !y) {
+            if(hasX) {
                 this.x = x;
+            }
+            if(hasY) {
                 this.y = y;
-            } else {
-                if(x) {
-                    this.x = x;
-                }
-                if(y) {
-                    this.y = y;
-                }
             }
         }
     };
@@ -236,10 +225,10 @@ var Color = (function(){
 
 var Rectangle = (function() {
     function Rectangle(x, y, w, h) {
-        if(!x || !y || !w || !h) {
+        if(typeof x !== 'number' || typeof y !== 'number' || !w || !h) {
             var errorMsg = "Missing:";
-            if(!x) errorMsg += " 'x' ";
-            if(!y) errorMsg += " 'y' ";
+            if(typeof x !== 'number') errorMsg += " 'x' ";
+            if(typeof y !== 'number') errorMsg += " 'y' ";
             if(!w) errorMsg += " 'w' ";
             if(!h) errorMsg += " 'h' ";
 
